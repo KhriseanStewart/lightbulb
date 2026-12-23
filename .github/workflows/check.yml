@@ -1,0 +1,24 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: docker build -t lightblub .
+      - name: Start it and check that it answers
+        run: |
+          docker run -d --name lightblub -p 3000:3000 lightblub
+          for i in $(seq 20); do curl -fs localhost:3000/api/health && exit 0; sleep 1; done
+          docker logs lightblub; exit 1

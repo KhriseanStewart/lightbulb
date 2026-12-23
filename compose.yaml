@@ -1,0 +1,94 @@
+# Everything LightBlub needs, on one server. See README.md for the setup steps.
+name: lightblub
+
+x-media: &media
+  PUID: ${PUID:-1000}
+  PGID: ${PGID:-1000}
+  TZ: ${TZ:-Etc/UTC}
+
+services:
+  lightblub:
+    build: .
+    image: lightblub
+    ports:
+      - "${LIGHTBLUB_PORT:-3000}:3000"
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+      TMDB_READ_ACCESS_TOKEN: ${TMDB_READ_ACCESS_TOKEN:-}
+      MEDIA_DATA_DIR: /data
+      SONARR_URL: http://sonarr:8989
+      RADARR_URL: http://radarr:7878
+      PROWLARR_URL: http://prowlarr:9696
+      QBITTORRENT_URL: http://qbittorrent:8080
+      JELLYFIN_URL: http://jellyfin:8096
+    volumes:
+      - lightblub-data:/app/data
+      # Read only: LightBlub never changes media files.
+      - ${DATA_DIR:-./media}:/data:ro
+    restart: unless-stopped
+
+  sonarr:
+    image: lscr.io/linuxserver/sonarr:latest
+    environment: *media
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:8989:8989"
+    volumes:
+      - sonarr-config:/config
+      - ${DATA_DIR:-./media}:/data
+    restart: unless-stopped
+
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    environment: *media
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:7878:7878"
+    volumes:
+      - radarr-config:/config
+      - ${DATA_DIR:-./media}:/data
+    restart: unless-stopped
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    environment: *media
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:9696:9696"
+    volumes:
+      - prowlarr-config:/config
+    restart: unless-stopped
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    environment:
+      <<: *media
+      WEBUI_PORT: 8080
+      TORRENTING_PORT: 6881
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:8080:8080"
+      - "6881:6881/tcp"
+      - "6881:6881/udp"
+    volumes:
+      - qbittorrent-config:/config
+      - ${DATA_DIR:-./media}:/data
+    restart: unless-stopped
+
+  # LightBlub cannot play files yet. To watch them, also start Jellyfin:
+  #   docker compose --profile jellyfin up -d
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    profiles: [jellyfin]
+    ports:
+      - "8096:8096"
+    volumes:
+      - jellyfin-config:/config
+      - jellyfin-cache:/cache
+      - ${DATA_DIR:-./media}:/data:ro
+    restart: unless-stopped
+
+volumes:
+  lightblub-data:
+  sonarr-config:
+  radarr-config:
+  prowlarr-config:
+  qbittorrent-config:
+  jellyfin-config:
+  jellyfin-cache:

@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+data/
+media/
+node_modules/
+.next/
+.impeccable/
+next-env.d.ts
+*.tsbuildinfo
+*.swp
+.DS_Store
+/backups/

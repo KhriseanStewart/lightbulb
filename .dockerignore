@@ -1,0 +1,14 @@
+.git
+.github
+.next
+.impeccable
+node_modules
+data
+media
+docs
+.env
+.env.*
+*.md
+*.tsbuildinfo
+*.swp
+.DS_Store
