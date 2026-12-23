@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report
+    url: https://github.com/KhriseanStewart/lightbulb/security/advisories/new
+    about: Report a security issue privately.
+  - name: Help and ideas
+    url: https://github.com/KhriseanStewart/lightbulb/discussions
+    about: Ask a setup question or propose an improvement.

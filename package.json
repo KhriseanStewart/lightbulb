@@ -31,5 +31,7 @@
   "description": "Find, request and keep track of movies and shows, on your own server",
   "engines": {
     "node": ">=22.13"
-  }
+  },
+  "license": "MIT",
+  "repository": "github:KhriseanStewart/lightbulb"
 }

@@ -1,6 +1,12 @@
 # LightBlub
 
-Find, request and keep track of movies and shows, on your own server. It brings the ideas of Jellyfin, Seerr, Sonarr and Radarr into one app that works on desktop and phone.
+[![Build](https://github.com/KhriseanStewart/lightbulb/actions/workflows/check.yml/badge.svg)](https://github.com/KhriseanStewart/lightbulb/actions/workflows/check.yml)
+[![Latest release](https://img.shields.io/github/v/release/KhriseanStewart/lightbulb)](https://github.com/KhriseanStewart/lightbulb/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**Browse, request and watch movies and shows on your own server.** LightBlub connects your media folders to Sonarr, Radarr and qBittorrent. Each person gets a watchlist, recommendations and playback history.
+
+[Install](#install-it-on-a-server) · [Releases](https://github.com/KhriseanStewart/lightbulb/releases) · [Discussions](https://github.com/KhriseanStewart/lightbulb/discussions) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ![The home page](docs/screenshots/home.jpg)
 
@@ -32,8 +38,8 @@ You need a computer with [Docker](https://docs.docker.com/engine/install/) and a
 **1. Get the code and make the folders**
 
 ```bash
-git clone https://github.com/KhriseanStewart/lightblub.git
-cd lightblub
+git clone https://github.com/KhriseanStewart/lightbulb.git
+cd lightbulb
 cp .env.example .env
 mkdir -p media/media/movies media/media/tv media/torrents
 ```
@@ -185,3 +191,9 @@ Open `http://localhost:3000`. Changes appear as you save. Accounts and settings 
 <img src="public/tmdb.svg" alt="TMDB" width="123">
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## License and credits
+
+LightBlub's original code is licensed under the [MIT License](LICENSE). Third-party software, media, metadata, trademarks and artwork retain their respective rights and licenses.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. See the [TMDB terms](https://www.themoviedb.org/api-terms-of-use) before deploying your instance.
