@@ -26,7 +26,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.0.0"
+    "typescript": "^7.1.2"
   },
   "description": "Find, request and keep track of movies and shows, on your own server",
   "engines": {
