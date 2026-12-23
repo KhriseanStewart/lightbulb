@@ -1,10 +1,11 @@
 "use client";
+import { useBrand } from "./brand";
 
 import type HlsPlayer from "hls.js";
 import { Cast, PictureInPicture2, ArrowLeftIcon, CheckIcon, MaximizeIcon, MinimizeIcon, PauseIcon, PlayIcon, RotateCcwIcon, RotateCwIcon, SettingsIcon, SkipForwardIcon, Volume2Icon, VolumeXIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { APP_NAME } from "@/lib/accounts";
+
 import { type Movie, imageUrl, titlePath } from "@/lib/movies";
 import { type PlayInfo, type StreamMode, type StreamStart, type VideoRef, watchApi, watchPath } from "@/lib/watch";
 import { api, messageOf } from "./api";
@@ -54,6 +55,7 @@ function canPlay(type: string | null, streamed: boolean) {
 
 /** The whole-window video player. */
 export function Player({ movie, first }: { movie: Movie; first: VideoRef }) {
+  const { name: platformName } = useBrand();
   const router = useRouter();
   const [part, setPart] = useState({ season: first.season, episode: first.episode });
   const [info, setInfo] = useState<PlayInfo | null>(null);
@@ -225,7 +227,7 @@ export function Player({ movie, first }: { movie: Movie; first: VideoRef }) {
       setChoice(same);
       const liked = recall(SUBTITLES_KEY);
       setSubtitle(liked === null ? null : next.subtitles.find(({ label }) => label === liked)?.track ?? null);
-      document.title = `${[next.title, next.episodeName].filter(Boolean).join(", ")} | ${APP_NAME}`;
+      document.title = `${[next.title, next.episodeName].filter(Boolean).join(", ")} | ${platformName}`;
       void load(next.position, same, next);
     }).catch((reason) => {
       if (stopped) return;

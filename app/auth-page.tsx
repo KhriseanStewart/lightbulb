@@ -1,16 +1,18 @@
 "use client";
+import { useBrand } from "./brand";
 
 import { type FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { APP_NAME, MIN_PASSWORD } from "@/lib/accounts";
+import { MIN_PASSWORD } from "@/lib/accounts";
 import { api, messageOf } from "./api";
 
 export const inputClass = "h-11 px-3.5 text-base";
 
 /** Signs in, or creates the first admin on a new server. */
 export function AuthPage({ setup, next = "/" }: { setup: boolean; /** Where to go once signed in. */ next?: string }) {
+  const { name: platformName } = useBrand();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -33,7 +35,7 @@ export function AuthPage({ setup, next = "/" }: { setup: boolean; /** Where to g
     <main className="grid min-h-svh place-items-center p-6">
       <form onSubmit={submit} className="grid w-full max-w-sm gap-7">
         <div>
-          <h1 className="text-4xl font-extrabold tracking-tight">{setup ? `Welcome to ${APP_NAME}` : APP_NAME}</h1>
+          <h1 className="text-4xl font-extrabold tracking-tight">{setup ? `Welcome to ${platformName}` : platformName}</h1>
           <p className="mt-3 text-muted-foreground">{setup ? "Create the admin account for this server. You can add other people afterwards." : "Sign in to continue."}</p>
         </div>
         <FieldGroup>
