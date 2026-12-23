@@ -1,4 +1,5 @@
 "use client";
+import { useBrand } from "./brand";
 
 import { type FormEvent, useState } from "react";
 import { CheckIcon } from "lucide-react";
@@ -18,6 +19,7 @@ type Note = { text: string; failed: boolean } | null;
 const Notice = ({ note }: { note: Note }) => <p role={note?.failed ? "alert" : "status"} className={cn("text-[15px]", note?.failed ? "text-destructive" : "text-muted-foreground")}>{note?.text}</p>;
 
 export function ProfilePage() {
+  const { name: platformName } = useBrand();
   const { profile, updateProfile: update } = useApp();
   const [name, setName] = useState(profile.name);
   const [color, setColor] = useState<AvatarColor>(profile.color);
@@ -53,7 +55,7 @@ export function ProfilePage() {
 
   return (
     <>
-      {profile.temporary ? <p role="alert" className="rounded-xl bg-amber-500/15 p-4">Change your temporary password below to unlock LightBlub.</p> : null}
+      {profile.temporary ? <p role="alert" className="rounded-xl bg-amber-500/15 p-4">Change your temporary password below to unlock {platformName}.</p> : null}
       <header className="flex items-center gap-5">
         <ProfileAvatar profile={{ name, color }} className="size-20 text-3xl" />
         <div className="min-w-0">

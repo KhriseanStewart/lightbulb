@@ -1,10 +1,11 @@
 "use client";
+import { useBrand } from "./brand";
 import { Notices } from "./notices";
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams, useSelectedLayoutSegments } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { APP_NAME, type User } from "@/lib/accounts";
+import { type User } from "@/lib/accounts";
 import { type HomeData, type Movie, titleFromPath, titlePath } from "@/lib/movies";
 import { ProfileMenu } from "./account";
 import { api, signOut } from "./api";
@@ -23,6 +24,7 @@ const tabs = [
 
 /** The bar, menu and footer around every page. */
 export function AppShell({ user, savedList, home, children }: { user: User; savedList: Movie[]; home: Promise<HomeData | { error: string }>; children: ReactNode }) {
+  const { name: platformName } = useBrand();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -107,7 +109,7 @@ export function AppShell({ user, savedList, home, children }: { user: User; save
       <AppContext value={{ profile, updateProfile, list, inList, rememberRequestedShow, toggleList, clearList, home, path, open }}>
         <div className="app" data-view={searching ? "search" : undefined}>
           <header className="topbar">
-            <Link href="/home" className="wordmark">{APP_NAME}</Link>
+            <Link href="/home" className="wordmark">{platformName}</Link>
             <nav className="tabs" aria-label="Main">
               {tabs.map((tab) => <Link key={tab.href} href={tab.href} aria-current={current(tab.href)}><Icon name={tab.icon} />{tab.label}</Link>)}
               <Link href="/search" className="searchTab" aria-current={current("/search")} onClick={() => { focusSearch.current = true; }}><Icon name="search" />Search</Link>

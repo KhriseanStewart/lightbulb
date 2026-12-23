@@ -1,7 +1,8 @@
 "use client";
+import { useBrand } from "./brand";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { APP_NAME } from "@/lib/accounts";
+
 import type { Movie, MovieDetails, TitleRef } from "@/lib/movies";
 import { RequestPanel, Reviews, useActivity } from "./activity";
 import { api } from "./api";
@@ -13,6 +14,7 @@ import { Ambience, Art, Backdrop, Facts, Grid, ListButton } from "./titles";
 
 /** A title opened over another page. `known` is missing when the browser's Forward button brings it back after a refresh. */
 export function TitleDialog({ title, known, close }: { title: TitleRef; known?: Movie; close: () => void }) {
+  const { name: platformName } = useBrand();
   const { mediaType, id } = title;
   const dialog = useRef<HTMLDialogElement>(null);
   const [details, setDetails] = useState<MovieDetails | null>(null);
@@ -33,7 +35,7 @@ export function TitleDialog({ title, known, close }: { title: TitleRef; known?: 
   useEffect(() => {
     if (!name) return;
     const before = document.title;
-    document.title = `${name} | ${APP_NAME}`;
+    document.title = `${name} | ${platformName}`;
     return () => { document.title = before; };
   }, [name]);
 

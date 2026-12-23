@@ -432,3 +432,4 @@ button { cursor: pointer; background: none; border: 0; padding: 0; text-align: l
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background text-foreground; }
 }
+.topbar .wordmark { max-width: min(100%, 28vw); overflow: hidden; text-overflow: ellipsis; }
